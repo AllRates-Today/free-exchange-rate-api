@@ -285,6 +285,7 @@ Paid plans start at €4.99 a month: [allratestoday.com/pricing](https://allrate
 - [SwaggerHub (OpenAPI reference)](https://app.swaggerhub.com/apis-docs/allratestoday/allratestoday-exchange-rate-central-bank-rates-api/2.2.0)
 - [Bump.sh (OpenAPI reference + changelog)](https://bump.sh/allratestoday/doc/allratestoday-api)
 - [ChatGPT app](https://chatgpt.com/plugins/plugin_asdk_app_6ae1e76098f48191a285ac3f5ab7a83b) — ask ChatGPT for live and official central bank rates
+- [Bank Exchange Rate API](https://allratestoday.com/bank-exchange-rate-api/) — live buy and sell rates from 1,200+ commercial banks in 120+ countries · [npm](https://www.npmjs.com/package/bank-exchange-rates) · [GitHub](https://github.com/AllRates-Today/bank-exchange-rates)
 - [GitHub](https://github.com/AllRates-Today/free-exchange-rate-api)
 
 ## License
