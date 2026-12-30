@@ -69,7 +69,7 @@ That's it. No sign-up, no key, no card.
 | One pair from that table (cross-computed inside the table, flagged `derived`) | ✅ | |
 | ECB-based drop-in endpoints (Frankfurter, exchangeratesapi, Fixer, exchangerate.host, fawazahmed0 currency-api shapes), **including dates and ranges** | ✅ | |
 | Daily Reference Rate, one fixed mid-market table per business day (16:00 London) | ✅ | |
-| Commercial-bank counter boards (UAE, Vietnam, Sri Lanka, India, Indonesia, Armenia) | ✅ | |
+| Buy and sell rates from 1,200+ commercial banks in 120+ countries | | 🔑 |
 | Hosted MCP server for AI agents | ✅ | |
 | Latest central-bank tables in CSV, XML and XLSX, cross-bank comparison, publication calendars | | 🔑 |
 | Real-time mid-market rates for 160+ currencies (latest only) | | 🔑 |
@@ -114,7 +114,6 @@ All open endpoints are `GET`, return JSON, allow any origin (CORS `*`), and are 
 | `/api/open/central-bank/{code}?source=X&target=Y` | One pair from that table; `derived: true` when cross-computed inside the table, `method` says how |
 | `/api/open/reference-rate` | The latest Daily Reference Rate table ([methodology](https://allratestoday.com/reference-rate/)) |
 | `/api/open/reference-rate?source=X&target=Y` | One pair from it |
-| `/api/open/bank-rates/{country}` | Commercial-bank buy/sell boards for `ae`, `vn`, `lk`, `in`, `id`, `am`, next to the official rate |
 | `/api/compat/{provider}/latest` | ECB table in another provider's response shape, see below |
 
 Response fields worth knowing:
