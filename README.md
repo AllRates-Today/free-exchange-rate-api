@@ -2,7 +2,7 @@
 
 # Free Exchange Rate API
 
-**Official central-bank exchange rates, keyless and free. No sign-up, no API key, no quota on the open endpoints.**
+**Official central-bank exchange rates, free. Many central banks answer without an API key; a free key covers every source.**
 
 [![API status](https://img.shields.io/badge/API-online-brightgreen)](https://allratestoday.com/status)
 [![Keyless check](https://github.com/AllRates-Today/free-exchange-rate-api/actions/workflows/check.yml/badge.svg)](https://github.com/AllRates-Today/free-exchange-rate-api/actions/workflows/check.yml)
@@ -18,7 +18,7 @@
 
 ## Overview
 
-[AllRatesToday](https://allratestoday.com/) publishes the exchange-rate tables of **[141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/)** (ECB, Federal Reserve, Bank of England, RBI, PBoC, HMRC, US Treasury, Swiss BAZG and more), each with the institution's own publication date. The **latest table of every institution is free and keyless**, served from Cloudflare's edge, with CORS open.
+[AllRatesToday](https://allratestoday.com/) publishes the exchange-rate tables of **[141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/)** (ECB, Federal Reserve, Bank of England, RBI, PBoC, HMRC, US Treasury, Swiss BAZG and more), each with the institution's own publication date. The **latest table of every institution is free**, many of them without a key, served from Cloudflare's edge, with CORS open.
 
 This repo is the front door to that free surface: what is keyless, what the responses look like, and drop-in replacements for the free APIs that have shut down or gone paid.
 
@@ -54,7 +54,6 @@ That's it. No sign-up, no key, no card.
 - [Quick start](#quick-start)
 - [Keyless endpoints](#keyless-endpoints)
 - [Drop-in replacements for dead or paid APIs](#drop-in-replacements-for-dead-or-paid-apis)
-- [Static JSON on a CDN](#static-json-files)
 - [AI agents and MCP](#ai-agents-and-mcp)
 - [Code examples](#code-examples)
 - [When you need a key](#when-you-need-a-key)
@@ -65,7 +64,8 @@ That's it. No sign-up, no key, no card.
 
 | | Keyless, free | Needs a free key |
 |:--|:--|:--|
-| Latest official table of any of the [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) | ✅ | |
+| Latest official table of many central banks (ECB, Federal Reserve, Bank of England, Bank of Japan, …) | ✅ | |
+| Latest official table of every source: all [141 central banks and 68 tax and customs authorities](https://allratestoday.com/central-bank-rates-api/institutions/) | | 🔑 |
 | One pair from that table (cross-computed inside the table, flagged `derived`) | ✅ | |
 | ECB-based drop-in endpoints (Frankfurter, exchangeratesapi, Fixer, exchangerate.host, fawazahmed0 currency-api shapes), **including dates and ranges** | ✅ | |
 | Daily Reference Rate, one fixed mid-market table per business day (16:00 London) | ✅ | |
@@ -89,9 +89,11 @@ curl "https://allratestoday.com/api/open/central-bank/ecb"
 One pair from any institution. The code is the institution's abbreviation, not a country code:
 
 ```bash
-curl "https://allratestoday.com/api/open/central-bank/hmrc?source=GBP&target=USD"   # UK tax authority, monthly
+curl -H "Authorization: Bearer $ALLRATES_API_KEY" \
+  "https://allratestoday.com/api/open/central-bank/hmrc?source=GBP&target=USD"   # UK tax authority, monthly (free key)
 curl "https://allratestoday.com/api/open/central-bank/fed?source=USD&target=JPY"    # Federal Reserve H.10
-curl "https://allratestoday.com/api/open/central-bank/rbi?source=USD&target=INR"    # Reserve Bank of India
+curl -H "Authorization: Bearer $ALLRATES_API_KEY" \
+  "https://allratestoday.com/api/open/central-bank/rbi?source=USD&target=INR"    # Reserve Bank of India (free key)
 ```
 
 Every institution we carry, with its code and latest publication date:
@@ -160,20 +162,6 @@ curl "https://allratestoday.com/api/compat/fixer/latest"
 ```
 
 Migration notes per provider: [allratestoday.com/migrate](https://allratestoday.com/migrate/).
-
-## Static JSON files
-
-If you would rather not call an API at all, the same official tables are committed daily to the [central-bank-exchange-rates](https://github.com/AllRates-Today/central-bank-exchange-rates) repo and served straight from GitHub. No key, CORS-enabled, works from a browser or a spreadsheet.
-
-```bash
-curl -s https://raw.githubusercontent.com/AllRates-Today/central-bank-exchange-rates/main/data/ecb/latest.json
-```
-
-```
-=IMPORTDATA("https://raw.githubusercontent.com/AllRates-Today/central-bank-exchange-rates/main/data/ecb/history/2026.csv")
-```
-
-The dataset is also mirrored on [Hugging Face](https://huggingface.co/datasets/AllRatesToday/central-bank-exchange-rates) and [Kaggle](https://www.kaggle.com/datasets/allratestoday/central-bank-exchange-rates). The dataset is CC BY-NC 4.0; the API endpoints above are free for commercial use with attribution.
 
 ## AI agents and MCP
 
