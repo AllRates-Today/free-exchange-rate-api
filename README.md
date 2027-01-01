@@ -278,3 +278,5 @@ Paid plans start at €4.99 a month: [allratestoday.com/pricing](https://allrate
 ## License
 
 The examples in this repository are MIT licensed. The data is subject to the terms above.
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
