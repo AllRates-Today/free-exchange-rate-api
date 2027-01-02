@@ -6,9 +6,10 @@
 
 [![API status](https://img.shields.io/badge/API-online-brightgreen)](https://allratestoday.com/status)
 [![Keyless check](https://github.com/AllRates-Today/free-exchange-rate-api/actions/workflows/check.yml/badge.svg)](https://github.com/AllRates-Today/free-exchange-rate-api/actions/workflows/check.yml)
-[![Central banks](https://img.shields.io/badge/central%20banks-123-blue)](https://allratestoday.com/central-bank-rates-api/)
-[![Tax authorities](https://img.shields.io/badge/tax%20authorities-3-blue)](https://allratestoday.com/tax-authority-rates-api/)
+[![Central banks](https://img.shields.io/badge/central%20banks-141-blue)](https://allratestoday.com/central-bank-rates-api/)
+[![Tax authorities](https://img.shields.io/badge/tax%20and%20customs%20authorities-68-blue)](https://allratestoday.com/tax-authority-rates-api/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 **[Website](https://allratestoday.com/)** · **[Docs](https://allratestoday.com/docs/)** · **[Try it](https://allratestoday.com/api/open/central-bank/ecb?source=USD&target=EUR)** · **[Dataset on GitHub](https://github.com/AllRates-Today/central-bank-exchange-rates)**
 
